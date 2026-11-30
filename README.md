@@ -17,7 +17,9 @@ bronze.raw_lesson_attempts (ST) ──────┘                           
 | `source` | Stand-in for the app's user database (learners) |
 | `bronze` | Incremental CSV ingestion with Auto Loader, plus quality expectations (warn / drop / fail) |
 | `silver` | Lesson attempts joined to learners and courses; types cast, unknown learners flagged |
-| `gold` | Aggregations by language/level and by day, refreshed on a schedule |
+| `gold` | Aggregations by language/level and by day |
+
+Silver and gold use `TRIGGER ON UPDATE`, so refreshing bronze cascades through the whole pipeline.
 
 ## How to run
 
@@ -25,7 +27,7 @@ bronze.raw_lesson_attempts (ST) ──────┘                           
 2. Run `notebooks/01_setup` to create the catalog, schemas and Volume.
 3. Upload the CSVs to `/Volumes/language_app/source/raw_files/`, one subfolder per dataset (`learners/`, `courses/`, `lesson_attempts/`). Upload only `batch_01.csv` at first.
 4. Run notebooks `02` to `06` in order.
-5. To see incremental processing, upload `batch_02.csv`, then refresh bronze → silver → gold.
+5. To see incremental processing, upload `batch_02.csv` (later `batch_03.csv`) and run `REFRESH STREAMING TABLE language_app.bronze.raw_lesson_attempts`. Silver and gold refresh automatically.
 
 ## Findings
 
@@ -37,6 +39,7 @@ Things I learned that go beyond the course material:
 - **`CREATE OR REFRESH` silently replaces a definition.** A copy-paste mistake overwrote one gold MV with another; row-count checks caught it.
 - **Per-table schedules don't order layers.** Scheduling gold alone refreshes it against stale silver; triggers or a job are needed for an ordered pipeline.
 - **Adding a new batch refreshed every layer incrementally:** bronze read only the new file, and silver and gold processed only the changes.
+- **`TRIGGER ON UPDATE` cascades across layers.** Refreshing bronze alone refreshed silver and then both gold MVs, so an MV can trigger another MV (the course only shows Streaming Table → MV).
 
 ## Notes
 
