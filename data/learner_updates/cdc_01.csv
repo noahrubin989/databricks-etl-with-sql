@@ -1,0 +1,201 @@
+learner_id,first_name,last_name,country,native_language,signup_date,subscription_tier,operation,updated_at
+1,Olivia,Garcia,Brazil,Portuguese,2025-04-25,free,INSERT,2025-04-25 15:44:48
+2,Leo,Jones,England,English,2025-04-15,free,INSERT,2025-04-15 20:23:42
+3,Olivia,Ngata,Japan,Japanese,2025-02-02,free,INSERT,2025-02-02 20:38:31
+4,Sean,Sato,Argentina,Spanish,2025-01-28,premium,INSERT,2025-01-28 22:27:36
+5,Giulia,Tanaka,Italy,Italian,2026-07-13,free,INSERT,2026-07-13 23:56:48
+6,Nina,Patel,South Africa,Afrikaans,2025-01-07,free,INSERT,2025-01-07 18:11:03
+7,Mele,Suzuki,India,Hindi,2025-10-12,premium,INSERT,2025-10-12 09:24:09
+8,Mia,Muller,India,Hindi,2025-04-15,free,INSERT,2025-04-15 11:32:53
+9,Tom,Dubois,Fiji,Fijian,2025-12-19,premium,INSERT,2025-12-19 10:49:24
+10,Annika,Vunipola,Italy,Italian,2026-04-16,premium,INSERT,2026-04-16 11:24:04
+11,Sean,Fernandez,Japan,Japanese,2025-03-22,premium,INSERT,2025-03-22 07:11:03
+12,Aoife,Sato,Spain,Spanish,2026-01-06,premium,INSERT,2026-01-06 15:17:56
+13,Sam,Fernandez,Australia,English,2025-08-22,premium,INSERT,2025-08-22 22:39:06
+14,Aroha,Muller,Fiji,Fijian,2025-08-27,free,INSERT,2025-08-27 09:54:39
+15,Arjun,Bianchi,Brazil,Portuguese,2026-01-09,free,INSERT,2026-01-09 16:21:33
+16,Zara,Walker,Brazil,Portuguese,2025-10-01,free,INSERT,2025-10-01 11:08:54
+17,Maya,Martin,England,English,2026-07-01,free,INSERT,2026-07-01 16:03:56
+18,Isla,Wilson,Japan,Japanese,2025-10-04,free,INSERT,2025-10-04 17:46:11
+19,Haruto,Brown,India,Hindi,2025-02-27,premium,INSERT,2025-02-27 23:42:07
+20,Jack,Suzuki,Japan,Japanese,2025-10-02,premium,INSERT,2025-10-02 21:57:49
+21,Ananya,Murphy,Spain,Spanish,2025-11-19,free,INSERT,2025-11-19 19:02:30
+22,Mele,Dubois,South Korea,Korean,2026-04-15,free,INSERT,2026-04-15 08:22:08
+23,Annika,Dubois,Italy,Italian,2026-07-29,premium,INSERT,2026-07-29 10:36:51
+24,Ana,Bianchi,Japan,Japanese,2026-08-21,free,INSERT,2026-08-21 09:44:34
+25,Min-jun,Ngata,England,English,2026-06-06,premium,INSERT,2026-06-06 20:37:02
+26,Mele,Patel,Fiji,Fijian,2025-04-23,premium,INSERT,2025-04-23 06:06:57
+27,Thiago,Muller,Japan,Japanese,2025-03-07,free,INSERT,2025-03-07 10:47:01
+28,Sora,Wilson,France,French,2026-06-26,premium,INSERT,2026-06-26 09:45:34
+29,Leo,Jones,Australia,English,2025-04-28,premium,INSERT,2025-04-28 14:59:48
+30,Tane,Fernandez,Germany,German,2025-12-15,free,INSERT,2025-12-15 16:54:24
+31,Maya,Dubois,France,French,2025-01-04,premium,INSERT,2025-01-04 07:05:45
+32,Seo-yeon,Parata,Germany,German,2025-07-02,premium,INSERT,2025-07-02 18:12:43
+33,Tom,Sato,South Africa,Afrikaans,2026-06-04,free,INSERT,2026-06-04 14:38:37
+34,Annika,Kelly,Germany,German,2025-06-15,premium,INSERT,2025-06-15 16:25:22
+35,Min-jun,Williams,Spain,Spanish,2025-11-28,free,INSERT,2025-11-28 11:34:11
+36,Yui,Taylor,India,Hindi,2025-11-11,free,INSERT,2025-11-11 07:42:14
+37,Mia,Murphy,Spain,Spanish,2025-03-22,premium,INSERT,2025-03-22 13:22:12
+38,Sam,Naivalu,Germany,German,2026-06-30,free,INSERT,2026-06-30 18:52:24
+39,Arjun,Dubois,France,French,2026-07-17,free,INSERT,2026-07-17 07:29:32
+40,Ananya,Jones,Spain,Spanish,2026-03-10,premium,INSERT,2026-03-10 09:01:01
+41,Kai,Lopez,Italy,Italian,2025-07-25,free,INSERT,2025-07-25 17:16:14
+42,Lena,Kelly,Brazil,Portuguese,2026-01-18,free,INSERT,2026-01-18 20:48:25
+43,Jack,Santos,Ireland,English,2025-08-19,free,INSERT,2025-08-19 13:00:06
+44,Ella,Tanaka,Argentina,Spanish,2025-08-24,free,INSERT,2025-08-24 09:36:39
+45,Haruto,Walker,Italy,Italian,2025-03-02,premium,INSERT,2025-03-02 12:24:27
+46,Jack,OBrien,Fiji,Fijian,2025-12-05,free,INSERT,2025-12-05 06:11:24
+47,Ananya,Jones,Brazil,Portuguese,2026-05-13,free,INSERT,2026-05-13 16:20:16
+48,Aoife,Botha,South Korea,Korean,2026-08-08,free,INSERT,2026-08-08 23:36:09
+49,Rohan,Parata,France,French,2026-02-21,free,INSERT,2026-02-21 12:15:02
+50,Marco,Kim,Japan,Japanese,2025-12-29,free,INSERT,2025-12-29 14:30:44
+51,Leo,Parata,Italy,Italian,2025-02-25,free,INSERT,2025-02-25 08:30:45
+52,Aroha,Martin,Italy,Italian,2025-12-14,free,INSERT,2025-12-14 10:20:14
+53,Siosaia,Park,Argentina,Spanish,2026-04-05,free,INSERT,2026-04-05 12:30:40
+54,Jack,Lee,France,French,2025-09-13,premium,INSERT,2025-09-13 15:36:42
+55,Aroha,Taylor,Fiji,Fijian,2026-07-18,free,INSERT,2026-07-18 15:46:30
+56,Mia,Martin,Argentina,Spanish,2025-01-16,free,INSERT,2025-01-16 15:58:48
+57,Ananya,Schmidt,France,French,2026-05-08,premium,INSERT,2026-05-08 23:39:27
+58,Liam,Muller,England,English,2026-01-24,free,INSERT,2026-01-24 22:52:36
+59,Lucas,Park,Germany,German,2026-04-11,free,INSERT,2026-04-11 12:39:59
+60,Ruby,Murphy,Italy,Italian,2026-07-24,free,INSERT,2026-07-24 06:41:06
+61,Ava,Davies,South Africa,Afrikaans,2025-08-11,premium,INSERT,2025-08-11 13:12:12
+62,Ava,Taylor,Australia,English,2025-11-18,free,INSERT,2025-11-18 14:10:31
+63,Arjun,Taylor,Argentina,Spanish,2026-06-28,premium,INSERT,2026-06-28 19:19:04
+64,Jack,Evans,New Zealand,English,2025-07-10,free,INSERT,2025-07-10 20:28:44
+65,Ana,Vunipola,Fiji,Fijian,2025-08-29,premium,INSERT,2025-08-29 21:08:07
+66,Ella,Evans,Spain,Spanish,2025-09-10,free,INSERT,2025-09-10 17:21:23
+67,Ruby,Davies,New Zealand,English,2026-03-06,free,INSERT,2026-03-06 18:44:28
+68,Ananya,Silva,India,Hindi,2025-09-25,free,INSERT,2025-09-25 15:53:50
+69,Ruby,Lopez,Japan,Japanese,2025-05-15,free,INSERT,2025-05-15 13:50:29
+70,Liam,van der Merwe,South Korea,Korean,2025-03-16,free,INSERT,2025-03-16 17:19:27
+71,Jack,Jones,Spain,Spanish,2025-04-13,free,INSERT,2025-04-13 15:33:40
+72,Santiago,Walker,South Africa,Afrikaans,2025-05-16,premium,INSERT,2025-05-16 11:19:56
+73,Arjun,Lee,India,Hindi,2025-10-19,premium,INSERT,2025-10-19 10:13:08
+74,Grace,Kelly,Italy,Italian,2025-11-06,free,INSERT,2025-11-06 22:45:45
+75,Chloe,Parata,Fiji,Fijian,2026-07-22,premium,INSERT,2026-07-22 14:57:31
+76,Tane,Parata,England,English,2025-09-28,premium,INSERT,2025-09-28 22:11:16
+77,Lucas,Evans,England,English,2025-10-06,free,INSERT,2025-10-06 22:23:08
+78,Leo,Dubois,India,Hindi,2025-07-28,free,INSERT,2025-07-28 19:19:32
+79,Mia,Park,South Africa,Afrikaans,2025-02-22,premium,INSERT,2025-02-22 09:09:36
+80,Sofia,Naivalu,Australia,English,2025-01-04,free,INSERT,2025-01-04 07:24:36
+81,Eli,Lee,South Africa,Afrikaans,2025-06-15,free,INSERT,2025-06-15 20:35:30
+82,Liam,Vunipola,Japan,Japanese,2026-07-29,free,INSERT,2026-07-29 06:43:45
+83,Annika,Brown,South Korea,Korean,2025-06-02,premium,INSERT,2025-06-02 21:52:04
+84,Mele,Park,Spain,Spanish,2026-07-20,free,INSERT,2026-07-20 09:42:46
+85,Noah,Rossi,South Africa,Afrikaans,2026-01-09,free,INSERT,2026-01-09 20:44:05
+86,Santiago,Wilson,Ireland,English,2025-04-16,premium,INSERT,2025-04-16 21:09:11
+87,Yui,Patel,Japan,Japanese,2025-06-08,premium,INSERT,2025-06-08 06:05:16
+88,Giulia,Williams,Germany,German,2025-07-01,free,INSERT,2025-07-01 07:05:57
+89,Giulia,Martin,South Korea,Korean,2025-12-07,free,INSERT,2025-12-07 11:01:40
+90,Thiago,Brown,Germany,German,2025-04-21,premium,INSERT,2025-04-21 12:20:54
+91,Felix,Rossi,Ireland,English,2025-07-24,free,INSERT,2025-07-24 19:29:03
+92,Haruto,Williams,Germany,German,2025-08-22,free,INSERT,2025-08-22 08:14:57
+93,Hina,Walker,Japan,Japanese,2025-12-03,premium,INSERT,2025-12-03 12:39:13
+94,Finn,OBrien,South Africa,Afrikaans,2025-12-26,free,INSERT,2025-12-26 07:49:25
+95,Sofia,Williams,Fiji,Fijian,2026-07-04,free,INSERT,2026-07-04 09:06:19
+96,Ella,Dubois,South Africa,Afrikaans,2025-07-02,free,INSERT,2025-07-02 08:39:55
+97,Santiago,Silva,Spain,Spanish,2026-03-21,free,INSERT,2026-03-21 14:17:25
+98,Thiago,Thompson,Argentina,Spanish,2025-04-29,free,INSERT,2025-04-29 11:40:45
+99,Liam,Kelly,Australia,English,2026-03-23,premium,INSERT,2026-03-23 21:51:36
+100,Valentina,Park,Argentina,Spanish,2025-07-21,free,INSERT,2025-07-21 19:42:21
+101,Grace,Silva,Brazil,Portuguese,2025-12-05,free,INSERT,2025-12-05 17:37:47
+102,Seo-yeon,Lopez,New Zealand,English,2025-11-04,free,INSERT,2025-11-04 20:27:40
+103,Zara,Fernandez,India,Hindi,2026-02-17,free,INSERT,2026-02-17 06:33:52
+104,Ruby,Muller,Ireland,English,2026-03-07,free,INSERT,2026-03-07 20:02:57
+105,Grace,Thompson,South Korea,Korean,2025-06-28,free,INSERT,2025-06-28 09:04:28
+106,Chloe,Fernandez,Argentina,Spanish,2025-01-01,free,INSERT,2025-01-01 20:06:07
+107,Tom,Silva,Germany,German,2026-08-17,free,INSERT,2026-08-17 14:44:41
+108,Seo-yeon,Botha,France,French,2025-08-07,premium,INSERT,2025-08-07 13:31:48
+109,Ruby,Ngata,Germany,German,2025-06-23,free,INSERT,2025-06-23 13:20:23
+110,Mia,Martin,Brazil,Portuguese,2025-12-10,free,INSERT,2025-12-10 18:05:08
+111,Mele,Williams,Ireland,English,2025-07-23,free,INSERT,2025-07-23 22:38:04
+112,Felix,Kim,France,French,2025-03-16,premium,INSERT,2025-03-16 19:02:43
+113,Kai,Muller,Spain,Spanish,2025-07-19,free,INSERT,2025-07-19 12:47:42
+114,Finn,Smith,Ireland,English,2025-06-01,premium,INSERT,2025-06-01 23:35:59
+115,Sam,Park,Fiji,Fijian,2025-04-20,free,INSERT,2025-04-20 22:01:22
+116,Felix,Taylor,Germany,German,2026-06-15,free,INSERT,2026-06-15 17:18:42
+117,Felix,Naivalu,South Korea,Korean,2025-05-05,premium,INSERT,2025-05-05 23:01:28
+118,Sean,Evans,Brazil,Portuguese,2026-06-28,free,INSERT,2026-06-28 06:39:00
+119,Grace,OBrien,Germany,German,2026-03-30,free,INSERT,2026-03-30 06:27:17
+120,Lena,Patel,South Korea,Korean,2026-07-16,premium,INSERT,2026-07-16 23:19:01
+121,Sora,Martin,France,French,2026-04-06,premium,INSERT,2026-04-06 20:19:02
+122,Min-jun,Martin,South Africa,Afrikaans,2026-06-18,free,INSERT,2026-06-18 18:19:50
+123,Yui,Garcia,New Zealand,English,2025-10-20,free,INSERT,2025-10-20 16:05:22
+124,Mia,Naivalu,South Korea,Korean,2026-07-08,free,INSERT,2026-07-08 12:34:07
+125,Kai,Suzuki,Japan,Japanese,2025-06-06,free,INSERT,2025-06-06 16:23:36
+126,Annika,van der Merwe,Japan,Japanese,2025-12-05,free,INSERT,2025-12-05 15:59:07
+127,Thiago,Davies,Ireland,English,2026-03-07,premium,INSERT,2026-03-07 17:32:11
+128,Thiago,Botha,Australia,English,2026-08-13,free,INSERT,2026-08-13 20:27:27
+129,Nina,Muller,India,Hindi,2025-11-02,premium,INSERT,2025-11-02 11:14:42
+130,Annika,Jones,Fiji,Fijian,2026-03-06,premium,INSERT,2026-03-06 14:31:40
+131,Min-jun,Tanaka,South Korea,Korean,2025-08-14,free,INSERT,2025-08-14 09:20:20
+132,Thiago,Santos,France,French,2025-01-30,free,INSERT,2025-01-30 09:50:39
+133,Maya,Patel,Germany,German,2026-02-19,premium,INSERT,2026-02-19 23:57:30
+134,Grace,Jones,South Korea,Korean,2025-05-11,free,INSERT,2025-05-11 18:49:25
+135,Ruby,Williams,Japan,Japanese,2026-08-01,free,INSERT,2026-08-01 06:40:49
+136,Felix,Iyer,Japan,Japanese,2025-05-19,free,INSERT,2025-05-19 11:18:12
+137,Ananya,van der Merwe,Japan,Japanese,2025-12-02,free,INSERT,2025-12-02 16:09:33
+138,Hina,Kim,Germany,German,2026-01-24,free,INSERT,2026-01-24 19:37:00
+139,Olivia,Jones,New Zealand,English,2026-04-27,free,INSERT,2026-04-27 13:35:20
+140,Finn,Walker,India,Hindi,2025-08-18,premium,INSERT,2025-08-18 06:36:32
+141,Nina,Williams,Brazil,Portuguese,2025-02-11,premium,INSERT,2025-02-11 07:19:45
+142,Grace,Sharma,Ireland,English,2025-01-21,free,INSERT,2025-01-21 09:28:47
+143,Aoife,Suzuki,France,French,2025-04-28,free,INSERT,2025-04-28 14:09:41
+144,Arjun,Evans,South Africa,Afrikaans,2026-01-13,free,INSERT,2026-01-13 06:43:51
+145,Sam,Patel,Italy,Italian,2025-04-28,premium,INSERT,2025-04-28 14:16:11
+146,Olivia,Lopez,New Zealand,English,2026-08-16,free,INSERT,2026-08-16 22:55:02
+147,Ana,Sato,South Korea,Korean,2026-01-20,free,INSERT,2026-01-20 08:24:19
+148,Aroha,Lopez,Italy,Italian,2025-09-06,premium,INSERT,2025-09-06 22:52:40
+149,Aoife,Brown,Spain,Spanish,2025-05-04,free,INSERT,2025-05-04 08:23:39
+150,Jack,OBrien,Japan,Japanese,2026-01-15,free,INSERT,2026-01-15 17:52:05
+151,Min-jun,Parata,Australia,English,2026-03-07,free,INSERT,2026-03-07 08:48:07
+152,Kai,Sharma,India,Hindi,2026-04-16,free,INSERT,2026-04-16 10:31:26
+153,Finn,Garcia,Italy,Italian,2026-06-19,free,INSERT,2026-06-19 17:17:03
+154,Sam,Botha,South Korea,Korean,2026-07-06,free,INSERT,2026-07-06 10:40:29
+155,Mateo,Martin,Fiji,Fijian,2025-10-02,premium,INSERT,2025-10-02 16:53:59
+156,Lena,Martin,New Zealand,English,2025-10-13,premium,INSERT,2025-10-13 10:52:15
+157,Sofia,Williams,Spain,Spanish,2026-01-24,free,INSERT,2026-01-24 16:05:46
+158,Min-jun,Suzuki,India,Hindi,2025-07-06,free,INSERT,2025-07-06 06:24:21
+159,Hina,Evans,South Africa,Afrikaans,2025-12-15,premium,INSERT,2025-12-15 22:10:15
+160,Liam,Kelly,South Africa,Afrikaans,2026-07-24,premium,INSERT,2026-07-24 19:35:37
+161,Maya,Kim,New Zealand,English,2025-09-05,free,INSERT,2025-09-05 16:14:40
+162,Zara,Botha,Germany,German,2025-09-04,free,INSERT,2025-09-04 16:14:31
+163,Olivia,Ngata,France,French,2026-04-04,free,INSERT,2026-04-04 15:20:59
+164,Chloe,Davies,Japan,Japanese,2025-09-07,free,INSERT,2025-09-07 21:44:20
+165,Santiago,Park,Argentina,Spanish,2026-06-28,premium,INSERT,2026-06-28 18:02:01
+166,Santiago,van der Merwe,Argentina,Spanish,2025-12-05,free,INSERT,2025-12-05 16:13:18
+167,Tane,Sato,South Africa,Afrikaans,2025-08-25,free,INSERT,2025-08-25 18:37:54
+168,Nina,Iyer,Italy,Italian,2026-07-03,free,INSERT,2026-07-03 16:58:54
+169,Hina,Davies,Italy,Italian,2026-05-11,premium,INSERT,2026-05-11 07:30:25
+170,Aroha,Sato,Argentina,Spanish,2025-10-17,free,INSERT,2025-10-17 13:43:08
+171,Chloe,Smith,India,Hindi,2025-07-03,premium,INSERT,2025-07-03 19:51:22
+172,Noah,Taylor,England,English,2025-10-08,free,INSERT,2025-10-08 22:15:07
+173,Isla,Murphy,Italy,Italian,2025-05-10,free,INSERT,2025-05-10 06:28:06
+174,Lucas,Botha,Australia,English,2026-08-11,free,INSERT,2026-08-11 16:45:57
+175,Ava,Dubois,India,Hindi,2025-07-08,premium,INSERT,2025-07-08 19:53:35
+176,Jack,Schmidt,France,French,2025-04-27,free,INSERT,2025-04-27 17:05:27
+177,Mele,Sharma,Spain,Spanish,2025-02-24,premium,INSERT,2025-02-24 13:51:58
+178,Yui,Vunipola,South Africa,Afrikaans,2025-03-29,free,INSERT,2025-03-29 19:30:36
+179,Sam,Kelly,Japan,Japanese,2025-08-20,free,INSERT,2025-08-20 07:13:06
+180,Chloe,Davies,South Korea,Korean,2026-03-30,premium,INSERT,2026-03-30 15:12:27
+181,Grace,Taylor,South Africa,Afrikaans,2026-08-06,free,INSERT,2026-08-06 11:47:53
+182,Nina,Suzuki,Italy,Italian,2025-04-12,free,INSERT,2025-04-12 17:59:47
+183,Arjun,Martin,South Africa,Afrikaans,2025-03-25,free,INSERT,2025-03-25 06:29:15
+184,Liam,Kim,New Zealand,English,2025-06-10,free,INSERT,2025-06-10 23:20:25
+185,Lucas,Brown,Spain,Spanish,2026-04-27,free,INSERT,2026-04-27 11:30:26
+186,Zara,van der Merwe,Italy,Italian,2025-10-17,free,INSERT,2025-10-17 20:34:03
+187,Isla,Davies,Ireland,English,2025-09-28,free,INSERT,2025-09-28 20:50:41
+188,Marco,Vunipola,South Korea,Korean,2025-07-22,free,INSERT,2025-07-22 19:00:56
+189,Hina,Sharma,Brazil,Portuguese,2025-06-02,free,INSERT,2025-06-02 23:48:40
+190,Tom,Thompson,England,English,2025-11-11,premium,INSERT,2025-11-11 14:08:51
+191,Felix,Lopez,France,French,2025-05-08,free,INSERT,2025-05-08 13:16:55
+192,Annika,Murphy,South Africa,Afrikaans,2026-05-28,free,INSERT,2026-05-28 23:55:39
+193,Marco,Silva,Spain,Spanish,2025-02-10,free,INSERT,2025-02-10 22:54:38
+194,Haruto,Thompson,Australia,English,2025-04-04,free,INSERT,2025-04-04 09:21:56
+195,Aoife,Brown,Australia,English,2025-10-03,premium,INSERT,2025-10-03 17:40:08
+196,Pieter,Lee,England,English,2026-04-27,premium,INSERT,2026-04-27 23:48:29
+197,Marco,Murphy,England,English,2026-08-23,premium,INSERT,2026-08-23 22:38:53
+198,Giulia,Santos,France,French,2025-12-23,free,INSERT,2025-12-23 11:43:01
+199,Sofia,Kim,New Zealand,English,2025-06-14,free,INSERT,2025-06-14 06:01:36
+200,Nina,Wilson,South Africa,Afrikaans,2026-02-15,free,INSERT,2026-02-15 09:43:10

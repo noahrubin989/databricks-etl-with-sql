@@ -1,0 +1,34 @@
+learner_id,first_name,last_name,country,native_language,signup_date,subscription_tier,operation,updated_at
+205,Maya,Lee,Germany,German,2026-11-14,free,INSERT,2026-11-14 09:38:01
+135,Ruby,Williams,Japan,Japanese,2026-08-01,premium,UPDATE,2026-11-09 18:52:24
+129,Nina,Muller,India,Hindi,2025-11-02,free,UPDATE,2026-11-07 16:52:38
+113,Kai,Muller,Spain,Spanish,2025-07-19,premium,UPDATE,2026-11-08 16:39:13
+67,Ruby,Davies,Brazil,English,2026-03-06,free,UPDATE,2026-11-05 17:24:13
+202,Olivia,OBrien,India,Hindi,2026-11-18,free,INSERT,2026-11-18 11:32:54
+46,Jack,OBrien,Fiji,Fijian,2025-12-05,premium,UPDATE,2026-11-04 09:03:29
+204,Haruto,Rossi,New Zealand,English,2026-11-24,free,INSERT,2026-11-24 15:52:08
+80,Sofia,Naivalu,Australia,English,2025-01-04,free,DELETE,2026-11-05 13:19:07
+193,Marco,Silva,Spain,Spanish,2025-02-10,premium,UPDATE,2026-11-09 16:02:17
+117,Felix,Naivalu,South Korea,Korean,2025-05-05,free,UPDATE,2026-11-07 06:07:57
+39,Arjun,Dubois,France,French,2026-07-17,premium,UPDATE,2026-11-20 20:12:33
+102,Seo-yeon,Lopez,New Zealand,English,2025-11-04,premium,UPDATE,2026-11-01 14:47:26
+97,Santiago,Silva,Spain,Spanish,2026-03-21,premium,UPDATE,2026-11-01 15:44:05
+187,Isla,Davies,New Zealand,English,2025-09-28,free,UPDATE,2026-11-13 07:37:00
+56,Mia,Martin,Argentina,Spanish,2025-01-16,premium,UPDATE,2026-11-23 13:16:37
+172,Noah,Taylor,England,English,2025-10-08,premium,UPDATE,2026-11-05 09:24:49
+179,Sam,Naivalu,Japan,Japanese,2025-08-20,free,UPDATE,2026-11-21 14:41:15
+23,Annika,Dubois,England,Italian,2026-07-29,premium,UPDATE,2026-11-01 13:04:52
+133,Maya,Patel,Germany,German,2026-02-19,free,UPDATE,2026-11-01 20:23:02
+126,Annika,van der Merwe,Australia,Japanese,2025-12-05,premium,UPDATE,2026-11-20 14:00:17
+63,Arjun,Taylor,Japan,Spanish,2026-06-28,premium,UPDATE,2026-11-11 12:59:52
+143,Aoife,Suzuki,Ireland,French,2025-04-28,free,UPDATE,2026-11-13 19:53:07
+9,Tom,Dubois,Fiji,Fijian,2025-12-19,free,UPDATE,2026-11-12 08:52:07
+159,Hina,Evans,South Africa,Afrikaans,2025-12-15,free,UPDATE,2026-11-03 21:44:01
+203,Ji-woo,Lopez,Argentina,Spanish,2026-11-04,free,INSERT,2026-11-04 22:24:45
+186,Zara,van der Merwe,Italy,Italian,2025-10-17,free,DELETE,2026-11-15 17:57:43
+24,Ana,Bianchi,Japan,Japanese,2026-08-21,premium,UPDATE,2026-11-10 20:16:27
+197,Marco,Murphy,England,English,2026-08-23,free,UPDATE,2026-11-24 19:02:55
+201,Ella,Suzuki,France,French,2026-11-04,premium,INSERT,2026-11-04 06:21:12
+172,Noah,Taylor,England,English,2025-10-08,free,UPDATE,2026-11-20 18:23:14
+68,Ananya,Silva,India,Hindi,2025-09-25,free,DELETE,2026-11-13 07:02:19
+200,Nina,Wilson,South Africa,Afrikaans,2026-02-15,free,UPDATE,
