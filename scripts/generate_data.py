@@ -2,12 +2,12 @@
 Generate fake data for a fictional language-learning app.
 
 Outputs (in ./data):
-    learners.csv                    -> loaded into source.learners (managed table)
-    courses/courses.csv             -> ingested by bronze.courses (Streaming Table)
-    lesson_attempts/batch_01.csv    -> ingested by bronze.lesson_attempts (Streaming Table)
+    courses/courses.csv             -> ingested by bronze.raw_courses (Streaming Table)
+    lesson_attempts/batch_01.csv    -> ingested by bronze.raw_lesson_attempts (Streaming Table)
     lesson_attempts/batch_02.csv    -> upload LATER (Step 6) to show incremental refresh
     lesson_attempts/batch_03.csv    -> upload LATER (Step 7) to show TRIGGER ON UPDATE
-    learner_updates/cdc_01.csv      -> Step 8: CDC feed, initial load (every learner as an INSERT)
+    learner_updates/cdc_01.csv      -> bronze.raw_learner_updates -> silver.dim_learners (AUTO CDC)
+                                       initial load: every learner as an INSERT
     learner_updates/cdc_02.csv      -> Step 8: upload LATER - updates, deletes, new sign-ups
     learner_updates/cdc_03.csv      -> Step 8: upload LAST - one late-arriving (older) event
 
@@ -291,7 +291,6 @@ def main():
     # Some learners are far more active than others
     activity = [rng.choice([1, 2, 4, 8]) for _ in learners]
 
-    write_csv(OUT_DIR / "learners.csv", learners)
     write_csv(OUT_DIR / "courses" / "courses.csv", courses)
 
     attempt_id = 1
