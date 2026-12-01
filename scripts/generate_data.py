@@ -7,9 +7,15 @@ Outputs (in ./data):
     lesson_attempts/batch_01.csv    -> ingested by bronze.lesson_attempts (Streaming Table)
     lesson_attempts/batch_02.csv    -> upload LATER (Step 6) to show incremental refresh
     lesson_attempts/batch_03.csv    -> upload LATER (Step 7) to show TRIGGER ON UPDATE
+    learner_updates/cdc_01.csv      -> Step 8: CDC feed, initial load (every learner as an INSERT)
+    learner_updates/cdc_02.csv      -> Step 8: upload LATER - updates, deletes, new sign-ups
+    learner_updates/cdc_03.csv      -> Step 8: upload LAST - one late-arriving (older) event
 
 About 1.5% of lesson attempts are deliberately "bad" (invalid scores, missing IDs,
 etc.) so the quality expectations in Step 2 have something to catch.
+
+The CDC feed uses its own random generator, so adding it didn't change the other files.
+Rows in cdc_02 are shuffled: file order is NOT event order, so SEQUENCE BY must sort it out.
 
 Uses only the Python standard library. Seeded, so every run produces identical files.
 
@@ -176,6 +182,97 @@ def make_bad(rng, row):
     return row
 
 
+def make_learner_cdc(learners):
+    """
+    Simulate the change feed from the app's learner database.
+    Returns (cdc_01, cdc_02, cdc_03) lists of rows with `operation` and `updated_at` columns.
+    """
+    rng = random.Random(SEED + 1)  # separate generator so existing files stay identical
+    current = {l["learner_id"]: dict(l) for l in learners}  # source DB state as we replay changes
+
+    def event(learner_id, operation, ts):
+        return {**current[learner_id], "operation": operation, "updated_at": ts.isoformat(sep=" ")}
+
+    def flip_tier(learner_id):
+        row = current[learner_id]
+        row["subscription_tier"] = "premium" if row["subscription_tier"] == "free" else "free"
+
+    def move_country(learner_id):
+        row = current[learner_id]  # native_language stays: moving doesn't change your mother tongue
+        row["country"] = rng.choice([c for c, _ in COUNTRIES if c != row["country"]])
+
+    def ts_on(day, hour):
+        return datetime(day.year, day.month, day.day, hour, rng.randint(0, 59), rng.randint(0, 59))
+
+    # --- cdc_01: initial load, every learner INSERTed at their signup time
+    cdc_01 = []
+    for l in learners:
+        signup = date.fromisoformat(l["signup_date"])
+        cdc_01.append(event(l["learner_id"], "INSERT", random_timestamp(rng, signup, signup)))
+
+    # --- cdc_02: a few weeks of changes in November 2026
+    start, end = date(2026, 11, 1), date(2026, 11, 25)
+    ids = rng.sample(sorted(current), 27)
+    tier_ids, move_ids, delete_ids = ids[:15], ids[15:20], ids[20:23]
+    double_id, late_id, rename_id, bad_id = ids[23:27]
+    cdc_02 = []
+
+    for lid in tier_ids:       # upgrades / downgrades
+        flip_tier(lid)
+        cdc_02.append(event(lid, "UPDATE", random_timestamp(rng, start, end)))
+
+    for lid in move_ids:       # learner moved country
+        move_country(lid)
+        cdc_02.append(event(lid, "UPDATE", random_timestamp(rng, start, end)))
+
+    for lid in delete_ids:     # account deleted (row carries last known values)
+        cdc_02.append(event(lid, "DELETE", random_timestamp(rng, start, end)))
+
+    # two changes to the SAME learner in one file: upgrade on 5 Nov, downgrade on 20 Nov
+    flip_tier(double_id)
+    cdc_02.append(event(double_id, "UPDATE", ts_on(date(2026, 11, 5), 9)))
+    flip_tier(double_id)
+    cdc_02.append(event(double_id, "UPDATE", ts_on(date(2026, 11, 20), 18)))
+
+    # surname change only (useful if you exclude last_name from TRACK HISTORY ON)
+    current[rename_id]["last_name"] = rng.choice([n for n in LAST_NAMES if n != current[rename_id]["last_name"]])
+    cdc_02.append(event(rename_id, "UPDATE", random_timestamp(rng, start, end)))
+
+    # late arrival: tier change happened 8 Nov but only reaches us in cdc_03;
+    # the 20 Nov country move (which already reflects the new tier) arrives first in cdc_02
+    flip_tier(late_id)
+    late_event = event(late_id, "UPDATE", ts_on(date(2026, 11, 8), 12))
+    move_country(late_id)
+    cdc_02.append(event(late_id, "UPDATE", ts_on(date(2026, 11, 20), 14)))
+
+    # new sign-ups: learners 201-205
+    for lid in range(NUM_LEARNERS + 1, NUM_LEARNERS + 6):
+        country, native_language = rng.choice(COUNTRIES)
+        signup_ts = random_timestamp(rng, start, end)
+        current[lid] = {
+            "learner_id": lid,
+            "first_name": rng.choice(FIRST_NAMES),
+            "last_name": rng.choice(LAST_NAMES),
+            "country": country,
+            "native_language": native_language,
+            "signup_date": signup_ts.date().isoformat(),
+            "subscription_tier": rng.choices(["free", "premium"], weights=[70, 30])[0],
+        }
+        cdc_02.append(event(lid, "INSERT", signup_ts))
+
+    # one bad row: no updated_at (SEQUENCE BY can't handle NULLs)
+    bad = event(bad_id, "UPDATE", random_timestamp(rng, start, end))
+    bad["updated_at"] = ""
+    cdc_02.append(bad)
+
+    rng.shuffle(cdc_02)  # file order != event order
+
+    # --- cdc_03: the late-arriving event
+    cdc_03 = [late_event]
+
+    return cdc_01, cdc_02, cdc_03
+
+
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -207,6 +304,9 @@ def main():
             rows.append(row)
             attempt_id += 1
         write_csv(OUT_DIR / "lesson_attempts" / filename, rows)
+
+    for i, rows in enumerate(make_learner_cdc(learners), start=1):
+        write_csv(OUT_DIR / "learner_updates" / f"cdc_{i:02d}.csv", rows)
 
 
 if __name__ == "__main__":
