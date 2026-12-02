@@ -2,7 +2,7 @@
 
 A hands-on project for practising incremental SQL ETL pipelines on Databricks, built around data from a fictional language-learning app.
 
-It uses the medallion architecture as a single **Spark Declarative Pipeline (SDP)**: **Streaming Tables** for ingestion, **AUTO CDC** for a history-tracking learner dimension, and **Materialized Views** for transformations. It runs on Databricks Free Edition with serverless compute.
+It uses the medallion architecture as a single **Spark Declarative Pipeline (SDP)**: **Streaming Tables** for ingestion, **AUTO CDC** for a history-tracking learner dimension, and **Materialised Views** for transformations. It runs on Databricks Free Edition with serverless compute.
 
 ## Pipeline
 
