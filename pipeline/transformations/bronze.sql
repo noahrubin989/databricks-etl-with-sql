@@ -1,4 +1,6 @@
 CREATE OR REFRESH STREAMING TABLE ${catalog}.bronze.raw_learner_updates (
+    -- DROP: AUTO CDC can't process a change without its key (KEYS), its order (SEQUENCE BY)
+    -- or a valid delete signal (APPLY AS DELETE WHEN), so these rows are removed before silver
     CONSTRAINT valid_learner_id EXPECT(learner_id IS NOT NULL) ON VIOLATION DROP ROW,
     CONSTRAINT valid_updated_at EXPECT(updated_at IS NOT NULL) ON VIOLATION DROP ROW,
     CONSTRAINT valid_operation EXPECT(
