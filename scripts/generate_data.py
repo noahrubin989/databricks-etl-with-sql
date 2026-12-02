@@ -10,6 +10,9 @@ Outputs (in ./data):
                                        initial load: every learner as an INSERT
     learner_updates/cdc_02.csv      -> Step 8: upload LATER - updates, deletes, new sign-ups
     learner_updates/cdc_03.csv      -> Step 8: upload LAST - one late-arriving (older) event
+    lesson_attempts/batch_04.csv    -> Step 9: upload after the SDP pipeline's first run
+    learner_updates/cdc_04.csv      -> Step 9: upload with batch_04 - tier changes, a move,
+                                       a deletion, two new sign-ups
 
 About 1.5% of lesson attempts are deliberately "bad" (invalid scores, missing IDs,
 etc.) so the quality expectations in Step 2 have something to catch.
@@ -95,6 +98,7 @@ BATCHES = [
     ("batch_01.csv", date(2026, 9, 1), date(2026, 10, 31), 5000),
     ("batch_02.csv", date(2026, 11, 1), date(2026, 11, 15), 1000),
     ("batch_03.csv", date(2026, 11, 16), date(2026, 11, 21), 300),
+    ("batch_04.csv", date(2026, 11, 22), date(2026, 11, 30), 400),
 ]
 
 
@@ -245,12 +249,11 @@ def make_learner_cdc(learners):
     move_country(late_id)
     cdc_02.append(event(late_id, "UPDATE", ts_on(date(2026, 11, 20), 14)))
 
-    # new sign-ups: learners 201-205
-    for lid in range(NUM_LEARNERS + 1, NUM_LEARNERS + 6):
+    def sign_up(learner_id, first_day, last_day):
         country, native_language = rng.choice(COUNTRIES)
-        signup_ts = random_timestamp(rng, start, end)
-        current[lid] = {
-            "learner_id": lid,
+        signup_ts = random_timestamp(rng, first_day, last_day)
+        current[learner_id] = {
+            "learner_id": learner_id,
             "first_name": rng.choice(FIRST_NAMES),
             "last_name": rng.choice(LAST_NAMES),
             "country": country,
@@ -258,7 +261,11 @@ def make_learner_cdc(learners):
             "signup_date": signup_ts.date().isoformat(),
             "subscription_tier": rng.choices(["free", "premium"], weights=[70, 30])[0],
         }
-        cdc_02.append(event(lid, "INSERT", signup_ts))
+        return event(learner_id, "INSERT", signup_ts)
+
+    # new sign-ups: learners 201-205
+    for lid in range(NUM_LEARNERS + 1, NUM_LEARNERS + 6):
+        cdc_02.append(sign_up(lid, start, end))
 
     # one bad row: no updated_at (SEQUENCE BY can't handle NULLs)
     bad = event(bad_id, "UPDATE", random_timestamp(rng, start, end))
@@ -270,7 +277,24 @@ def make_learner_cdc(learners):
     # --- cdc_03: the late-arriving event
     cdc_03 = [late_event]
 
-    return cdc_01, cdc_02, cdc_03
+    # --- cdc_04: end-of-November changes for the SDP pipeline's incremental run (Step 9)
+    start, end = date(2026, 11, 26), date(2026, 11, 30)  # after every cdc_02 event
+    ids = rng.sample([lid for lid in sorted(current) if lid not in delete_ids], 7)
+    cdc_04 = []
+
+    for lid in ids[:5]:        # upgrades / downgrades
+        flip_tier(lid)
+        cdc_04.append(event(lid, "UPDATE", random_timestamp(rng, start, end)))
+
+    move_country(ids[5])       # one move
+    cdc_04.append(event(ids[5], "UPDATE", random_timestamp(rng, start, end)))
+
+    cdc_04.append(event(ids[6], "DELETE", random_timestamp(rng, start, end)))  # one closure
+
+    for lid in (NUM_LEARNERS + 6, NUM_LEARNERS + 7):  # learners 206-207
+        cdc_04.append(sign_up(lid, start, end))
+
+    return cdc_01, cdc_02, cdc_03, cdc_04
 
 
 def write_csv(path, rows):
